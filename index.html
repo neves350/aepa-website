@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/public/favicon.ico" type="image/x-icon" />
+    <title>Agrupamento de Escolas Pedro Alexandrino | AEPA | Póvoa de Santo Adrião</title>
+    <link href="public/css/base/index.css" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css" />
+  </head>
+
+  <body>
+    <div class="wrapper" id="blur">
+      <nav>
+        <input type="checkbox" id="show-search">
+        <input type="checkbox" id="show-menu">
+        <label for="show-menu" class="menu-icon"><i class='bx bx-menu-alt-left'></i></label>
+        <div class="content">
+          <div class="logo">
+            <img src="/public/img/aepa.png" alt="">
+          </div>
+          <ul class="links">
+            <li>
+              <a class="desktop-link" href="#">Agrupamento</a>
+              <input type="checkbox" id="show-agrupamento">
+              <label for="show-agrupamento">Agrupamento</label>
+              <ul>
+                <li><a href="/public/pages/agrupamento/orgaos-agrupamento.html">Órgãos do Agrupamento</a></li>
+                <li>
+                  <a class="desktop-link" href="/public/pages/schools/pedro-alexandrino.html">Escolas</a>
+                  <input type="checkbox" id="show-escolas">
+                  <label for="show-escolas">Escolas</label>
+                <ul>
+                  <li><a href="/public/pages/schools/pedro-alexandrino.html">ES Pedro Alexandrino</a></li>
+                  <li><a href="/public/pages/schools/carlos-paredes.html">EB Carlos Paredes</a></li>
+                  <li><a href="/public/pages/schools/barbosa-bocage.html">EB Barbosa du Bocage</a></li>
+                  <li><a href="/public/pages/schools/olival-basto.html">EB Olival Basto</a></li>
+                  <li><a href="/public/pages/schools/quinta-jose.html">EB Quinta S.José</a></li>
+                  <li><a href="/public/pages/schools/alzira-beatriz-pacheco.html">JI Alzira Beatriz Pacheco</a></li>
+                </ul>
+              </li>
+                <li><a href="/public/pages/agrupamento/associacao-pais.html">Associações de Pais</a></li>
+                <li><a href="/public/pages/documentos/oferta-educativa.html">Oferta Educativa</a></li>
+                <li><a href="/public/pages/spo/spo.html">SPO</a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="desktop-link" href="#">Documentos</a>
+              <input type="checkbox" id="show-documentos">
+              <label for="show-documentos">Documentos</label>
+              <ul>
+                <li><a href="/public/pages/documentos/documentos-referencia.html">Documentos de Referência</a></li>
+                <li><a href="/public/pages/documentos/documentos-fundamentais.html">Documentos Fundamentais</a></li>
+                <li><a href="/public/pages/documentos/autoavaliacao.html">Autoavaliação Agrupamento</a></li>
+              </ul>
+            </li>
+            <li><a href="/public/pages/documentos/criterios-avaliacao.html">Critérios de Avaliação</a></li>
+            <li><a href="/public/pages/useful-links/useful-links.html">Ligações Úteis</a></li>
+            <li><a href="/public/pages/projetos/projetos.html">Projetos</a></li>
+          </ul>
+        </div>
+
+        <!-- CONSULTAS RÁPIDAS -->
+        <div class="consultas">
+          <a href="https://espa.unicard.pt/consultaalunos/app/index.html#/login"><img src="/public/img/consultas/inovar.png"/></a>
+          <a href="https://espa.unicard.pt/portalunicard"><img src="/public/img/consultas/sige.png"/></a>
+        </div>
+
+        <!-- CALENDÁRIO -->
+        <div class="calendario" onclick="toggle()">
+          <img src="/public/img/aepa/calendario/calendário_PNG.png"/>
+        </div>
+
+        <div class="popup-img" id="popup" onclick="toggle()">
+          <span>&times;</span>
+          <div class="desktop">
+            <img src="/public/img/aepa/calendario/calendarioEscolar22_23.PNG"/>
+          </div>
+          <div class="mobile">
+            <img src="/public/img/aepa/calendario/calendarioEscolar22_23-mobile.png"/>
+          </div>
+        </div>
+
+        <!-- BARRA PESQUISA -->
+        <label for="show-search" class="search-icon"><i class='bx bx-search'></i></label>
+        <form action="#" class="search-box" id="search-form" method="get">
+          <input type="search" placeholder="Escreva algo..." id="search-input" required>
+          <ul id="suggestion-list"></ul>
+          <button type="submit" class="go-icon"><i class='bx bxs-right-arrow-alt'></i></button>
+        </form>
+      </nav>
+    </div>
+    
+    <!-- PEDRO ALEXANDRINO BACKGROUND -->
+    <div class="pedroAlexandrino" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 3%, rgba(255, 255, 255, 0) 80%), url('/public/img/escolas/PedroAlexandrino.png');">
+      <div class="row">
+        <div class="col">
+            <h1>Escola Secundária Pedro Alexandrino</h1></br>
+            <p>(Escola Sede)</p>
+            <a href="/public/pages/schools/pedro-alexandrino.html">Saber Mais</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU FLUTUANTE -->
+    <div class="menu">
+      <a href="#" class="menu-icon">
+        <i class='bx bx-globe' ></i>
+      </a>
+      <div class="menu-dropdown">
+        <div class="language-selected">
+          pt-PT
+        </div>
+        <a href="#"><i class="flag-icon flag-icon-pt"></i> Português</a>
+        <a href="#"><i class="flag-icon flag-icon-us"></i> Inglês</a>
+        <a href="#"><i class="flag-icon flag-icon-fr"></i> Francês</a>
+        <a href="#"><i class="flag-icon flag-icon-in"></i> Indiano</a>
+        <a href="#"><i class="flag-icon flag-icon-ua"></i> Ucraniano</a>
+      </div>
+    </div>
+
+    <!-- ESCOLA TITULO -->
+    <div class="inner-width">
+      <h1 class="section-title">ESCOLAS</h1>
+      <div class="border"></div>
+    </div>
+
+      <div class="cards">
+        <div class="container-cards">
+      <div class="panel active" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 7%, rgba(255, 255, 255, 0) 50%), url('/public/img/escolas/CarlosParedes.png');">
+        <div class="details">
+          <h2>EB Carlos Paredes</h2>
+          <p>1º 2º e 3ºCiclo<br />
+            Rua Marechal Craveiro Lopes
+            <br />Bairro de São José <br />
+            2620-136 Póvoa de Santo Adrião<br />
+            Tlm: 219 375 820<br />
+            <br />
+            <a href="/public/pages/schools/carlos-paredes.html" class="button">Ver mais</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="panel" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 7%, rgba(255, 255, 255, 0) 50%), url('/public/img/escolas/BarbosaBocage.png');">
+        <div class="details">
+          <h2>EB Barbosa du Bocage</h2>
+          <p>Pré-escolar e 1ºCiclo<br />
+            Rua Alzira Beatriz Pacheco<br />
+            2620-133 Póvoa de Santo Adrião<br />
+            Tlm: 219 380 710<br />
+            <br />
+            <a href="/public/pages/schools/barbosa-bocage.html" class="button">Ver mais</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="panel" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 7%, rgba(255, 255, 255, 0) 50%), url('/public/img/escolas/OlivalBasto.png');">
+        <div class="details">
+          <h2>EB Olival Basto</h2>
+          <p>Pré-escolar e 1ºCiclo<br />
+            Rua Guiné<br />
+            2620-044 Olival Basto<br />
+            Tlm: 219 378 168<br />
+            <br />
+            <a href="/public/pages/schools/olival-basto.html" class="button">Ver mais</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="panel" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 7%, rgba(255, 255, 255, 0) 50%), url('/public/img/escolas/QuintaJose.png');">
+        <div class="details">
+          <h2>EB Quinta de S. José</h2>
+          <p>Pré-escolar e 1ºCiclo<br />
+            Rua Padre Manuel da Nóbrega<br />
+            2620-107 Póvoa de Santo Adrião<br />
+            Tlm: 219 386 337<br />
+            <br />
+            <a href="/public/pages/schools/quinta-jose.html" class="button">Ver mais</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="panel" style="background-image: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 7%, rgba(255, 255, 255, 0) 50%), url('/public/img/escolas/AlziraBeatrizPacheco.jpg');">
+        <div class="details">
+          <h2>JI Alzira Beatriz Pacheco</h2>
+          <p>Pré-escolar<br />
+            Rua D.Afonso Henriques<br />
+            2620-079 Póvoa de Santo Adrião<br />
+            Tlm: 938 760 862<br />
+            <br />
+            <a href="/public/pages/schools/alzira-beatriz-pacheco.html" class="button">Ver mais</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE TITULO -->
+  <div class="inner-width">
+    <h1 class="section-title">FORUM</h1>
+    <div class="border"></div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="container-timeline esquerda">
+      <div class="content-timeline">
+        <h2>Cursos Profissionais</h2>
+          <h4>Pré-Inscrições</h4>
+            <p>Técnico(a) de Informática - Sistemas<a href="#" class="folheto"><i class='bx bx-printer'></i> Folheto</a></p>
+            <p>Técnico(a) de Turismo<a href="#" class="folheto"><i class='bx bx-printer'></i> Folheto</a></p>
+            <p>Técnico(a) Comercial<a href="#" class="folheto"><i class='bx bx-printer'></i> Folheto</a></p>
+      </div>
+    </div>
+
+    <div class="container-timeline direita">
+      <div class="content-timeline">
+        <h2>Apelo á Paz</h2>
+          <img src="/public/img/aepa/timeline/apelo_a_paz.png">
+          <img src="/public/img/aepa/timeline/apelo_a_paz_Texto.png">
+          <a href="https://www.youtube.com/watch?v=kPH4n2M-MPg">Saber Mais</a>
+      </div>
+    </div>
+
+    <div class="container-timeline esquerda">
+      <div class="content-timeline">
+        <h2>Matrículas 2023/2024</h2>
+          <h4>Pré-Inscrições</h4>
+          <img src="/public/img/aepa/timeline/matriculas_23_24.webp">
+            <p>Pré-Escolar e 1º Ano</p>
+              <a href="/public/img/aepa/timeline/pdf/AEPA - Matriculas PRE e 1Ciclo.pdf">Saber Mais</a>
+
+            <p>Outros Anos</p>
+            <a href="/public/img/aepa/timeline/pdf/AEPA - Matriculas Outros Anos.pdf">Saber Mais</a>
+      </div>
+    </div>
+  </div>
+
+  <!--FOOTER-->
+    <footer>
+      <div id="footer_content">
+        <div id="footer_contacts">
+          <h1>AEPA</h1>
+          <p>Agrupamento Escolas Pedro Alexandrino</p>
+
+          <div id="footer_social_media">
+            <a href="https://m.facebook.com/profile.php?id=112026668824251" class="footer-link" id="facebook" target="_blank">
+              <i class='bx bxl-facebook'></i>
+            </a>
+
+            <a href="mailto:d.executiva@espa.edu.pt" class="footer-link" id="gmail" target="_blank">
+              <i class='bx bxl-gmail'></i>
+            </a>
+
+            <a href="tel:+351219380310" class="footer-link" id="phone" target="_blank">
+              <i class='bx bxs-phone'></i>
+            </a>
+          </div>
+        </div>
+
+        <div id="footer_morada">
+          <h3>Escola Sede</h3>
+          <p>Morada:<br>
+          Rua Aquilino Ribeiro, 2620-182 Póvoa de Santo Adrião</p>
+        </div>
+
+        <div id="footer_politica">
+          <a href="/public/pdf/politica/PolíticaPrivacidade.pdf" class="politica" target="_blank">
+            Política de Privacidade
+          </a>
+        </div>
+
+        <div id="footer-selos">
+          <a href="https://ecoescolas.abae.pt/" target="_blank">
+            <img src="/public/img/aepa/selos/eco-escolas.png" alt=""/>
+          </a>
+
+          <a href="https://www.dge.mec.pt/noticias/educacao-saude/selo-escola-saudavel" target="_blank">
+            <img src="/public/img/aepa/selos/seloES.png" alt=""/>
+          </a>
+
+          <a href="https://unescoportugal.mne.gov.pt/pt/redes-unesco/escolas-associadas-da-unesco" target="_blank">
+            <img src="/public/img/aepa/selos/unesco.png" alt=""/>
+          </a>
+
+          <a href="https://sosbissau.org/" target="_blank">
+            <img src="/public/img/aepa/selos/aldeias.png" alt=""/>
+          </a>
+          <div id="creativecommons" target="_blank">
+            <a href="https://creativecommons.org/licenses/by-nc/4.0/">
+              <img src="/public/img/aepa/selos/CC.png" alt=""/>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer_copyright">
+        <p>Copyright &copy; 2023 AEPA - Designed by <span>Martim Neves</span></p>
+      </div>
+    </footer>
+  </nav>
+
+    <script src="public/js/core/search-bar.js"></script>
+    <script src="public/js/features/calendar.js"></script>
+    <script src="public/js/core/index.js"></script>
+    <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+  </body>
+</html>

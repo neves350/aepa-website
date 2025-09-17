@@ -1,0 +1,408 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(#C0DFF7, #E6EDF2);
+}
+
+/* SCROLLBAR PERSONALIZADA */
+::-webkit-scrollbar {
+    width: 15px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(#C0DFF7, #E6EDF2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A5A6CC;
+}
+
+/*------NAVBAR COM DROPDOWN E HAMBURGUER MENU-------*/
+.wrapper {
+    background: #A5A6CC;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+}
+
+.wrapper nav {
+    position: relative;
+    display: flex;
+    max-width: calc(100% - 30%);
+    margin: 0 auto;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .content {
+    display: flex;
+    align-items: center;
+}
+
+nav .content .links {
+    display: flex;
+    margin-left: 50px;
+}
+
+.content .logo img {
+    height: 50px;
+    width: 100px;
+}
+
+.content .links li {
+    list-style: none;
+    line-height: 70px;
+}
+
+.content .links li a,
+.content .links li label {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 7px 17px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.content .links li label {
+    display: none;
+}
+
+.content .links li a:hover,
+.content .links li label:hover {
+    background: #647C90;
+}
+
+.wrapper .search-icon,
+.wrapper .menu-icon {
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 70px;
+    width: 40px;
+    text-align: center;
+}
+
+.wrapper .menu-icon {
+    display: none;
+}
+
+/*--------BARRA DE PESQUISA---------*/
+.wrapper .search-box {
+    position: absolute;
+    height: 100%;
+    max-width: calc(100% - 30px);
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.wrapper #show-search:checked ~ .search-icon i::before {
+    content: "\ec8d";
+}
+
+.wrapper #show-search:checked ~ .search-box {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+    background: #A5A6CC;
+    padding: 0 100px 0 15px;
+}
+
+.search-box input::placeholder {
+    color: #fff;
+}
+
+.search-box .go-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 60px;
+    width: 70px;
+    background: #A5A6CC;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.wrapper input[type="checkbox"] {
+    display: none;
+}
+
+/*-------DROPDOWN MENU--------*/
+.content .links ul {
+    position: absolute;
+    background: #A5A6CC;
+    top: 80px;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.content .links li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+    top: 70px;
+    transition: all 0.3s ease;
+}
+
+.content .links ul li a {
+    display: block;
+    width: 100%;
+    line-height: 30px;
+    border-radius: 0px !important;
+}
+
+.content .links ul ul {
+    position: absolute;
+    top: 0;
+    right: calc(-100% + 24px);
+}
+
+.content .links ul li {
+    position: relative;
+}
+
+.content .links ul li:hover ul {
+    top: 0;
+}
+
+/*--------RESPONSIVIDADE------*/
+@media screen and (max-width: 1250px) { /*-Dispositivos Fixos-*/
+    .wrapper nav {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    nav .content .links {
+        margin-left: 30px;
+    }
+
+    .content .links li a {
+        padding: 8px 13px;
+    }
+
+    .wrapper .search-box {
+        max-width: calc(100% - 100px);
+    }
+
+    .wrapper .search-box input {
+        padding: 0 100px 0 15px;
+    }
+}
+
+@media screen and (max-width: 900px) { /*-Dispositivos Portateis-*/
+    .wrapper .menu-icon {
+        display: block;
+    }
+
+    .wrapper #show-menu:checked ~ .menu-icon i::before {
+        content: "\ec8d";
+    }
+
+    nav .content .links {
+        display: block;
+        position: fixed;
+        background: #B6B5D0;
+        height: 100%;
+        width: 100%;
+        top: 70px;
+        left: -100%;
+        overflow-y: auto;
+        margin-left: 0;
+        max-width: 350px;
+        transition: all 0.3s ease;
+        padding-bottom: 100px;
+    }
+
+    nav #show-menu:checked ~ .content .links {
+        left: 0;
+    }
+
+    .content .links li {
+        margin: 15px 20px;
+    }
+
+    .content .links li a,
+    .content .links li label {
+        line-height: 40px;
+        font-size: 16px;
+        display: block;
+        padding: 8px 18px;
+        cursor: pointer;
+    }
+
+    .content .links li a.desktop-link {
+        display: none;
+    }
+
+/*-------DROPDOWN RESPONSIVE---------*/
+    .content .links ul,
+    .content .links ul ul {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        background: none;
+        max-height: 0px;
+        overflow: hidden;
+    }
+
+    .content .links #show-agrupamento:checked ~ ul,
+    .content .links #show-escolas:checked ~ ul,
+    .content .links #show-documentos:checked ~ ul {
+        max-height: 100vh;
+    }
+
+    .content .links ul li {
+        margin: 7px 20px;
+    }
+
+    .content .links ul li a {
+        font-size: 18px;
+        line-height: 30px;
+        border-radius: 5px!important;
+    }
+}
+
+@media screen and (max-width: 480px) { /*-Dispositivos Moveis-*/
+    .wrapper nav {
+        padding: 0 10px;
+    }
+
+    .content .logo img {
+        height: 8vh;
+        width: 75px;
+    }
+
+    .wrapper .search-box {
+        max-width: calc(100% - 50px);
+    }
+
+    .wrapper .search-box .go-icon {
+        width: 30px;
+        right: 0;
+    }
+
+    .wrapper .search-box input {
+        padding-right: 30px;
+    }
+}
+
+@media screen and (max-width: 320px) { /*-Dispositivos Moveis-*/
+    .content .links ul li a {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+/*--------ACORDION LINKS---------*/
+.questions-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 170px;
+}
+
+.question {
+    border-bottom: 1px solid #fff;
+}
+
+.question button {
+    width: 100%;
+    background-color: #A5A6CC;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15px;
+    border:none;
+    outline: none;
+    font-size: 22px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.question p {
+    font-size: 22px;
+    max-height: 0;
+    opacity: 0;
+    line-height: 1.5;
+    overflow: hidden;
+    transition: all 0.6s ease;
+}
+
+.question img {
+    overflow: hidden;
+    height: 50px;
+    position: relative;
+    top: 20px;
+}
+
+.question .ae {
+    height: 30px;
+    top: 10px;
+}
+
+.question a {
+    text-decoration: none;
+    color: #647C90;
+    padding: 0 10px;
+    margin-left: 10px;
+    display: flex;
+}
+
+.d-arrow {
+    transition: transform 0.5s ease-in ;
+    color: #fff;
+}
+
+/*---CLASS QUANDO SE CLICA---*/
+.question p.show {
+    max-height: 200px; 
+    opacity: 1;
+    padding:0px 15px 30px 15px;
+}
+
+.question button .d-arrow.rotate {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 700px) {
+    .question img {
+        overflow: hidden;
+        height: 40px;
+        position: relative;
+        top: 20px;
+    }
+    
+    .question a {
+        text-decoration: none;
+        color: #647C90;
+        padding: 0 10px;
+        margin-left: 10px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}

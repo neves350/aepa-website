@@ -1,0 +1,478 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(#C0DFF7, #E6EDF2);
+}
+
+/* SCROLLBAR PERSONALIZADA */
+::-webkit-scrollbar {
+    width: 15px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(#C0DFF7, #E6EDF2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A5A6CC;
+    border-radius: 15px;
+}
+
+/*------NAVBAR COM DROPDOWN E HAMBURGUER MENU-------*/
+.wrapper {
+    background: #A5A6CC;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+    top: 0;
+}
+
+.wrapper nav {
+    position: relative;
+    display: flex;
+    max-width: calc(100% - 20%);
+    margin: 0 auto;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .content {
+    display: flex;
+    align-items: center;
+}
+
+nav .content .links {
+    display: flex;
+    margin-left: 50px;
+}
+
+.content .logo img {
+    height: 50px;
+    width: 100px;
+}
+
+.content .links li {
+    list-style: none;
+    line-height: 70px;
+}
+
+.content .links li a,
+.content .links li label {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 7px 17px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.content .links li label {
+    display: none;
+}
+
+.content .links li a:hover,
+.content .links li label:hover {
+    background: #647C90;
+}
+
+.wrapper .search-icon,
+.wrapper .menu-icon {
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 70px;
+    width: 40px;
+    text-align: center;
+}
+
+.wrapper .menu-icon {
+    display: none;
+}
+
+/*--------BARRA DE PESQUISA---------*/
+.wrapper .search-box {
+    position: absolute;
+    height: 100%;
+    max-width: calc(100% - 30px);
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.wrapper #show-search:checked ~ .search-icon i::before {
+    content: "\ec8d";
+}
+
+.wrapper #show-search:checked ~ .search-box {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+    background: #A5A6CC;
+    padding: 0 100px 0 15px;
+}
+
+.search-box input::placeholder {
+    color: #fff;
+}
+
+.search-box .go-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 60px;
+    width: 70px;
+    background: #A5A6CC;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.wrapper input[type="checkbox"] {
+    display: none;
+}
+
+/*-------DROPDOWN MENU--------*/
+.content .links ul {
+    position: absolute;
+    background: #A5A6CC;
+    top: 80px;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.content .links li:hover > ul {
+    opacity: 1;
+    visibility: visible;
+    top: 70px;
+    transition: all 0.3s ease;
+}
+
+.content .links ul li a {
+    display: block;
+    width: 100%;
+    line-height: 30px;
+    border-radius: 0px !important;
+}
+
+.content .links ul ul {
+    position: absolute;
+    top: 0;
+    right: calc(-100% + 24px);
+}
+
+.content .links ul li {
+    position: relative;
+}
+
+.content .links ul li:hover ul {
+    top: 0;
+}
+
+/*------CONSULTAS E CALENDARIO--------*/
+.consultas{
+    position: absolute;
+    right: 70px;
+    top: 12px;
+}
+
+.consultas img{
+    height: 35px;
+    border-radius: 20px;
+    margin: 5px;
+}
+
+/*--------RESPONSIVIDADE------*/
+@media screen and (max-width: 1250px) { /*-Dispositivos Fixos-*/
+    .wrapper nav {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    nav .content .links {
+        margin-left: 30px;
+    }
+
+    .content .links li a {
+        padding: 8px 13px;
+    }
+
+    .wrapper .search-box {
+        max-width: calc(100% - 100px);
+    }
+
+    .wrapper .search-box input {
+        padding: 0 100px 0 15px;
+    }
+}
+
+@media screen and (max-width: 900px) { /*-Dispositivos Portateis-*/
+    .wrapper .menu-icon {
+        display: block;
+    }
+
+    .wrapper #show-menu:checked ~ .menu-icon i::before {
+        content: "\ec8d";
+    }
+
+    nav .content .links {
+        display: block;
+        position: fixed;
+        background: #B6B5D0;
+        height: 100%;
+        width: 100%;
+        top: 70px;
+        left: -100%;
+        overflow-y: auto;
+        margin-left: 0;
+        max-width: 350px;
+        transition: all 0.3s ease;
+        padding-bottom: 100px;
+    }
+
+    nav #show-menu:checked ~ .content .links {
+        left: 0;
+    }
+
+    .content .links li {
+        margin: 15px 20px;
+    }
+
+    .content .links li a,
+    .content .links li label {
+        line-height: 40px;
+        font-size: 16px;
+        display: block;
+        padding: 8px 18px;
+        cursor: pointer;
+    }
+
+    .content .links li a.desktop-link {
+        display: none;
+    }
+
+    .consultas {
+        position: absolute;
+        right: 160px;
+        top: 12px;
+    }
+   
+/*-------DROPDOWN RESPONSIVE---------*/
+    .content .links ul,
+    .content .links ul ul {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        background: none;
+        max-height: 0px;
+        overflow: hidden;
+    }
+
+    .content .links #show-agrupamento:checked ~ ul,
+    .content .links #show-escolas:checked ~ ul,
+    .content .links #show-documentos:checked ~ ul {
+        max-height: 100vh;
+    }
+
+    .content .links ul li {
+        margin: 7px 20px;
+    }
+
+    .content .links ul li a {
+        font-size: 18px;
+        line-height: 30px;
+        border-radius: 5px!important;
+    }
+}
+
+@media screen and (max-width: 480px) { /*-Dispositivos Moveis-*/
+    .wrapper nav {
+        padding: 0 10px;
+    }
+
+    .content .logo img {
+        height: 8vh;
+        width: 75px;
+    }
+
+    .wrapper .search-box {
+        max-width: calc(100% - 50px);
+    }
+
+    .wrapper .search-box .go-icon {
+        width: 30px;
+        right: 0;
+    }
+
+    .wrapper .search-box input {
+        padding-right: 30px;
+    }
+
+    .consultas {
+        position: absolute;
+        display: inline-flex;
+        right: 120px;
+    }
+
+    .consultas img {
+        height: 30px;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+}
+
+@media screen and (max-width: 320px) { /*-Dispositivos Moveis-*/
+    .consultas {
+        position: absolute;
+        display: inline-flex;
+        right: 205px;
+        top: 15px;
+    }
+
+    .consultas img {
+        height: 25px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .content .links ul li a {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+/*---IMAGENS PROJETOS---*/
+.container {
+    margin-top: 90px;
+}
+
+.row {
+    width: 100%;
+    height: 100vh;
+    display: inline-flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.imagem {
+    background: linear-gradient(#0000, #121212);
+    position: relative;
+    width: 250px;
+    height: 140px;
+    margin: 5px;
+    overflow: hidden;
+    border-radius: 10% / 50%;
+    cursor: pointer;
+}
+
+.imagem img {
+    opacity: 0.8;
+    width: 100%;
+    position: relative;
+    vertical-align: top;
+    transition: opacity 0.6s;
+}
+
+.imagem:hover img {
+    opacity: 1;
+}
+
+.imagem .details {
+    z-index: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #fff;
+    width: 100%;
+    height: 100%;
+}
+
+.imagem .details p {
+    margin: 10px 20px 0 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s transform, opacity;
+}
+
+.imagem:hover .details p {
+    opacity: 1;
+    transform: translateY(-65px);
+}
+
+.imagem .details h2 {
+    text-align: center;
+    font-size: 17px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 50px;
+    transition: 0.5s transform;
+    background: rgba(27, 27, 27, .8);
+}
+
+.imagem:hover .details h2 {
+    transform: translateY(-30px);
+    background: transparent;
+    visibility: hidden;
+}
+
+.imagem:hover > img {
+    transform: scale(1.2);
+}
+
+.imagem:hover {
+    transform: translateY(-5px) scale(1);
+}
+
+.imagem:hover .details {
+    background: rgba(27, 27, 27, .8);
+}
+
+/*------FOOTER--------*/
+footer {
+    width: 100%;
+    color: #fff;
+}
+/* COPYRIGHT */
+#footer_copyright {
+    display: flex;
+    justify-content: center;
+    background-color: #4267b3;
+}
+
+#footer_copyright span {
+    text-transform: uppercase;
+    opacity: .7;
+    font-weight: 200;
+}
+
+/* REPONSIVIDADE */
+
+@media screen and (max-width: 320px) {
+    #footer_copyright {
+        font-size: 12px;
+    }
+}
