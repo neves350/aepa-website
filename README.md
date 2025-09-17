@@ -30,3 +30,4 @@ The goal of this project was to build a **website for the Pedro Alexandrino Scho
 ## 📖 Author
 👤 **Martim Neves**  
 Junior Frontend Developer  # aepa-website
+# aepa-website
